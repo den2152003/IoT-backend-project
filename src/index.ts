@@ -17,11 +17,12 @@ app.use((req, res, next) => {
 
   res.on("finish", () => {
     console.log(
-      `[${new Date().toLocaleTimeString("vi-VN")}]`,
+      `[INSTANCE: ${process.env.PORT}]`,
+      `[PID: ${process.pid}]`,
       req.method,
       req.originalUrl,
       res.statusCode,
-      `${Date.now() - startTime}ms`,
+      `${Date.now() - startTime}ms`
     );
   });
 
